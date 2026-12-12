@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cinema: #07070a;
+  --color-cinema-2: #0f0f15;
+  --color-cinema-card: #14141d;
+  --color-crimson: #e50914;
+  --color-crimson-bright: #ff1e2b;
+}
+
+@layer base {
+  html {
+    background-color: #07070a;
+    color: #f5f5f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(229, 9, 20, 0.14), transparent 65%),
+      #07070a;
+  }
+}
+
+/* Custom sleek horizontal scrollbar hide for cinema rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle cinema film grain overlay */
+.cinema-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Print stylesheet so "Download Resume" produces a crisp 1-page PDF directly from static HTML */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-resume {
+    display: block !important;
+    color: #0f172a !important;
+  }
+}
